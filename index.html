@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NYXII Pocket Tracker - a stylish income and expense tracker">
+  <title>NYXII Pocket Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="#" aria-label="NYXII Pocket Tracker home">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span>NYXII <small>Pocket Tracker</small></span>
+    </a>
+    <button id="theme-toggle" class="icon-button" type="button" aria-label="Switch to dark mode" title="Toggle theme">
+      <span id="theme-icon" aria-hidden="true">&#9790;</span>
+    </button>
+  </header>
+
+  <main class="container">
+    <section class="welcome" aria-label="Welcome">
+      <div>
+        <p class="eyebrow">YOUR MONEY, IN FOCUS</p>
+        <h1>Good <span id="day-greeting">day</span>, welcome back</h1>
+      </div>
+      <p id="today-date" class="today-date"></p>
+    </section>
+
+    <section class="summary-grid" aria-label="Financial summary">
+      <article class="summary-card balance-card">
+        <div>
+          <p class="summary-label">Current balance</p>
+          <p id="balance" class="summary-value">$0.00</p>
+        </div>
+        <span class="summary-icon" aria-hidden="true">$</span>
+      </article>
+      <article class="summary-card">
+        <div>
+          <p class="summary-label">Total income</p>
+          <p id="total-income" class="summary-value income-text">$0.00</p>
+        </div>
+        <span class="summary-icon income-icon" aria-hidden="true">&uarr;</span>
+      </article>
+      <article class="summary-card">
+        <div>
+          <p class="summary-label">Total expenses</p>
+          <p id="total-expenses" class="summary-value expense-text">$0.00</p>
+        </div>
+        <span class="summary-icon expense-icon" aria-hidden="true">&darr;</span>
+      </article>
+    </section>
+
+    <div class="content-grid">
+      <section class="panel form-panel" aria-labelledby="form-heading">
+        <h1 id="form-heading">Add transaction</h1>
+        <form id="transaction-form" novalidate>
+          <input type="hidden" id="transaction-id">
+
+          <div class="field">
+            <label for="description">Description</label>
+            <input id="description" name="description" type="text" placeholder="e.g. Grocery shopping" maxlength="60">
+            <small class="error" id="description-error"></small>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="amount">Amount</label>
+              <div class="amount-input">
+                <span aria-hidden="true">$</span>
+                <input id="amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00">
+              </div>
+              <small class="error" id="amount-error"></small>
+            </div>
+            <div class="field">
+              <label for="type">Type</label>
+              <select id="type" name="type">
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+              <small class="error" id="type-error"></small>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="category">Category</label>
+              <select id="category" name="category">
+                <option value="">Select category</option>
+                <option value="Salary">Salary</option>
+                <option value="Freelance">Freelance</option>
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Bills">Bills</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Health">Health</option>
+                <option value="Other">Other</option>
+              </select>
+              <small class="error" id="category-error"></small>
+            </div>
+            <div class="field">
+              <label for="date">Date</label>
+              <input id="date" name="date" type="date">
+              <small class="error" id="date-error"></small>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button id="submit-button" class="primary-button" type="submit">Add transaction</button>
+            <button id="cancel-edit" class="secondary-button" type="button" hidden>Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel chart-panel" aria-labelledby="chart-heading">
+        <h2 id="chart-heading">Spending by category</h2>
+        <div id="category-chart" class="category-chart" aria-live="polite">
+          <p class="chart-empty">No expense data yet</p>
+        </div>
+      </section>
+
+      <section class="panel insights-panel" aria-labelledby="insights-heading">
+        <h2 id="insights-heading">Smart insights</h2>
+        <div class="insight-grid">
+          <article class="insight-card">
+            <span>Save rate</span>
+            <strong id="save-rate">0%</strong>
+            <small id="save-rate-copy">of income saved</small>
+          </article>
+          <article class="insight-card">
+            <span>Top category</span>
+            <strong id="top-category">None</strong>
+            <small id="top-category-copy">No expenses yet</small>
+          </article>
+        </div>
+        <div class="budget-head">
+          <label for="monthly-budget">Monthly expense budget</label>
+          <button id="save-budget" class="text-button" type="button">Set</button>
+        </div>
+        <input id="monthly-budget" type="number" min="1" step="1" placeholder="Enter monthly budget">
+        <div class="budget-track" aria-label="Budget usage">
+          <div id="budget-bar" class="budget-bar"></div>
+        </div>
+        <p id="budget-copy" class="budget-copy">Set a budget to track spending</p>
+      </section>
+    </div>
+
+    <section class="panel transactions-panel" aria-labelledby="transactions-heading">
+      <div class="section-header">
+        <h2 id="transactions-heading">Transactions</h2>
+        <div class="transaction-actions">
+          <label class="search-box" for="search-transactions">
+            <span aria-hidden="true">&#9906;</span>
+            <input id="search-transactions" type="search" placeholder="Search transactions">
+          </label>
+          <label class="filter-label" for="filter">Show</label>
+          <select id="filter" class="filter-select">
+            <option value="all">All</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+          <button id="export-csv" class="secondary-button" type="button">Export CSV</button>
+        </div>
+      </div>
+      <div id="transaction-list" class="transaction-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>NYXII Pocket Tracker &mdash; Take control of your money.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
